@@ -5,6 +5,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import cyberBgVideo from "@/assets/cyber-bg-video.mp4";
 import PageTransition from "@/components/PageTransition";
+import { Reveal } from "@/components/animations/Reveal";
+import { MetricBar } from "@/components/animations/MetricBar";
+import "@/styles/animations.css";
 
 const recommendations = [
   {
@@ -56,8 +59,8 @@ const Recommendations = () => (
 
           <div className="space-y-4">
             {recommendations.map((r, i) => (
-              <motion.div key={r.current.name} initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }}>
-                <Card className="bg-card border border-border/60 hover:border-neon-green/20 transition-all">
+              <Reveal key={r.current.name} delay={i * 0.06}>
+                <Card className="bg-card border border-border/60 hover:border-neon-green/30 transition-all os3a-glow-border">
                   <CardContent className="p-5">
                     <div className="grid md:grid-cols-[1fr_auto_1fr] gap-4 items-center">
                       {/* Current */}
@@ -96,19 +99,28 @@ const Recommendations = () => (
                       </div>
                     </div>
 
-                    <div className="mt-4 pt-4 border-t border-border/30 flex items-center justify-between gap-4">
-                      <p className="text-xs text-foreground/50">{r.reason}</p>
-                      <code className="text-[11px] font-mono bg-primary/5 border border-primary/20 px-3 py-1 rounded text-primary font-semibold whitespace-nowrap">{r.action}</code>
+                    <div className="mt-4 pt-4 border-t border-border/30 space-y-3">
+                      <div className="flex items-center justify-between gap-4">
+                        <p className="text-xs text-foreground/50">{r.reason}</p>
+                        <code className="text-[11px] font-mono bg-primary/5 border border-primary/20 px-3 py-1 rounded text-primary font-semibold whitespace-nowrap">{r.action}</code>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <span className="text-[10px] uppercase tracking-wider text-muted-foreground w-24">Remediation</span>
+                        <MetricBar value={r.suggested.score} maxValue={100} colorClass="bg-neon-green" glowColor="#39FF88" showValue={false} size="sm" />
+                        <span className="text-[10px] font-mono text-foreground/50 w-16 text-right">
+                          {r.current.score} → {r.suggested.score}
+                        </span>
+                      </div>
                     </div>
                   </CardContent>
                 </Card>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
 
           {/* Apply all */}
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="mt-8 text-center">
-            <Button className="glow-green gap-2 px-8 h-12 text-base">
+            <Button className="os3a-btn-lift glow-green gap-2 px-8 h-12 text-base">
               <Shield className="w-5 h-5" />
               Apply All Fixes
             </Button>
