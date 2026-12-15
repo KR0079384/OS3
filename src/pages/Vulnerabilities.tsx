@@ -4,6 +4,9 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import cyberBgVideo from "@/assets/cyber-bg-video.mp4";
 import PageTransition from "@/components/PageTransition";
+import { Reveal } from "@/components/animations/Reveal";
+import { MetricBar } from "@/components/animations/MetricBar";
+import "@/styles/animations.css";
 
 const vulns = [
   { cve: "CVE-2024-48999", pkg: "lodash@4.17.20", severity: "Critical", score: 9.8, desc: "Prototype Pollution in lodash allows remote attackers to manipulate object prototypes.", fix: "Upgrade to lodash@4.17.21" },
@@ -45,8 +48,8 @@ const Vulnerabilities = () => (
 
           <div className="space-y-4">
             {vulns.map((v, i) => (
-              <motion.div key={v.cve} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.1 }}>
-                <Card className={`bg-card/40 backdrop-blur-sm ${severityGlow[v.severity]} transition-all`}>
+              <Reveal key={v.cve} delay={i * 0.06}>
+                <Card className={`bg-card/40 backdrop-blur-sm ${severityGlow[v.severity]} transition-all os3a-glow-border`}>
                   <CardContent className="p-5">
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex-1">
@@ -64,6 +67,10 @@ const Vulnerabilities = () => (
                           <span className="text-neon-green font-semibold">Fix:</span>
                           <code className="text-foreground/90 font-mono bg-neon-green/5 border border-neon-green/20 px-2 py-0.5 rounded">{v.fix}</code>
                         </div>
+                        <div className="mt-3 flex items-center gap-3">
+                          <span className="text-[10px] uppercase tracking-wider text-muted-foreground w-14">CVSS</span>
+                          <MetricBar value={v.score} maxValue={10} colorClass={v.severity === "Critical" ? "bg-neon-red" : v.severity === "High" ? "bg-score-poor" : v.severity === "Medium" ? "bg-score-average" : "bg-score-good"} glowColor={v.severity === "Critical" ? "#FF4D5A" : v.severity === "High" ? "#FF8C42" : v.severity === "Medium" ? "#FACC15" : "#39FF88"} showValue={false} size="sm" />
+                        </div>
                       </div>
                       <a href={`https://nvd.nist.gov/vuln/detail/${v.cve}`} target="_blank" rel="noopener noreferrer" className="text-foreground/40 hover:text-primary transition-colors">
                         <ExternalLink className="w-4 h-4" />
@@ -71,7 +78,7 @@ const Vulnerabilities = () => (
                     </div>
                   </CardContent>
                 </Card>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </motion.div>

@@ -17,6 +17,10 @@ import { useNavigate } from "react-router-dom";
 
 import cyberBgVideo from "@/assets/cyber-bg-video.mp4";
 import PageTransition from "@/components/PageTransition";
+import { ScanRadar } from "@/components/animations/ScanRadar";
+import { MetricBar } from "@/components/animations/MetricBar";
+import { Reveal } from "@/components/animations/Reveal";
+import "@/styles/animations.css";
 
 import { scanPackage, ScanResponse } from "@/services/api";
 
@@ -226,6 +230,7 @@ const Scan = () => {
                   <Button
                     onClick={startScan}
                     disabled={scanning}
+                    className="os3a-btn-lift"
                   >
 
                     {scanning ? (
@@ -274,34 +279,7 @@ const Scan = () => {
 
                     {/* RADAR */}
 
-                    <div className="relative h-56 flex items-center justify-center">
-
-                      <div className="absolute w-52 h-52 border border-primary/30 rounded-full" />
-
-                      <motion.div
-                        animate={{ rotate: 360 }}
-                        transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-                        className="absolute w-52 h-52"
-                      >
-                        <div className="absolute top-1/2 left-1/2 w-26 h-[2px] bg-neon-green origin-left shadow-[0_0_10px_rgba(57,255,136,0.5)]" />
-                      </motion.div>
-
-                      {Array.from({ length: 10 }).map((_, i) => (
-
-                        <motion.div
-                          key={i}
-                          animate={{ scale: [1, 1.5, 1] }}
-                          transition={{ duration: 2, repeat: Infinity }}
-                          className="absolute w-2 h-2 bg-neon-green rounded-full"
-                          style={{
-                            top: `${20 + Math.random() * 60}%`,
-                            left: `${20 + Math.random() * 60}%`
-                          }}
-                        />
-
-                      ))}
-
-                    </div>
+                    <ScanRadar label="Scanning" />
 
                     {/* PROGRESS */}
 
@@ -312,14 +290,7 @@ const Scan = () => {
                         <span>{Math.round(progress)}%</span>
                       </div>
 
-                      <div className="w-full h-2 bg-muted rounded-full overflow-hidden">
-
-                        <motion.div
-                          className="h-full bg-primary"
-                          animate={{ width: `${progress}%` }}
-                        />
-
-                      </div>
+                      <MetricBar value={progress} maxValue={100} colorClass="bg-primary" glowColor="#39FF88" showValue={false} size="md" />
 
                     </div>
 
@@ -361,17 +332,25 @@ const Scan = () => {
 
           {complete && (
 
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="container max-w-2xl mt-10 relative z-[3]"
-            >
+<motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ type: "spring", stiffness: 140, damping: 18 }}
+                className="container max-w-2xl mt-10 relative z-[3]"
+              >
 
-              <Card className="bg-card border border-neon-green/40">
+              <Card className="bg-card border border-neon-green/40 os3a-glow-border">
 
                 <CardContent className="p-6 text-center">
 
-                  <CheckCircle className="w-12 h-12 text-neon-green mx-auto mb-3" />
+                  <motion.div
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={{ delay: 0.1, type: "spring", stiffness: 180, damping: 16 }}
+                    className="flex justify-center mb-3"
+                  >
+                    <CheckCircle className="w-12 h-12 text-neon-green" />
+                  </motion.div>
 
                   <h3 className="font-bold text-lg mb-1 text-foreground">
                     Scan Complete!
@@ -384,14 +363,13 @@ const Scan = () => {
 
                   <Button
                     onClick={handleViewResults}
-                    className="gap-2"
+                    className="os3a-btn-lift gap-2"
                   >
                     View Results
                     <ArrowRight className="w-4 h-4" />
                   </Button>
 
                 </CardContent>
-
               </Card>
 
             </motion.div>

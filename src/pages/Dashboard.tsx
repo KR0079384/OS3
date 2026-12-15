@@ -28,6 +28,10 @@ import {
 
 import PageTransition from "@/components/PageTransition";
 import { useLocation, useNavigate } from "react-router-dom";
+import { AnimatedCounter } from "@/components/animations/AnimatedCounter";
+import { Reveal } from "@/components/animations/Reveal";
+import { MetricBar } from "@/components/animations/MetricBar";
+import "@/styles/animations.css";
 
 interface GraphData {
   nodes: any[];
@@ -160,7 +164,8 @@ const Dashboard = () => {
             <div className="grid lg:grid-cols-3 gap-6 mb-12">
               {/* SCORE PANEL */}
 
-              <Card className="bg-transparent border border-white/10 shadow-[0_0_35px_rgba(57,255,136,0.18)]">
+              <Reveal>
+              <Card className="bg-transparent border border-white/10 shadow-[0_0_35px_rgba(57,255,136,0.18)] os3a-glow-border">
                 <CardContent className="p-10 flex justify-center">
                   <div className="relative w-56 h-56">
                     <svg
@@ -200,7 +205,7 @@ const Dashboard = () => {
                         className="text-6xl font-black font-mono"
                         style={{ color: scoreColor }}
                       >
-                        {securityScore}
+                        <AnimatedCounter value={securityScore} />
                       </span>
 
                       <span className="text-xs text-foreground/50 tracking-widest">
@@ -210,15 +215,17 @@ const Dashboard = () => {
                   </div>
                 </CardContent>
               </Card>
+              </Reveal>
 
               {/* STAT CARDS */}
 
-              <div className="lg:col-span-2 grid sm:grid-cols-2 gap-5">
-                {stats.map((s) => (
-                  <Card
-                    key={s.label}
-                    className="bg-transparent border border-white/10 hover:border-primary/40 shadow-[0_0_30px_rgba(57,255,136,0.12)] hover:shadow-[0_0_45px_rgba(57,255,136,0.25)] transition"
-                  >
+              <Reveal delay={0.1} className="lg:col-span-2">
+                <div className="grid sm:grid-cols-2 gap-5 h-full">
+                  {stats.map((s) => (
+                    <Card
+                      key={s.label}
+                      className="bg-transparent border border-white/10 hover:border-primary/40 shadow-[0_0_30px_rgba(57,255,136,0.12)] hover:shadow-[0_0_45px_rgba(57,255,136,0.25)] transition os3a-glow-border"
+                    >
                     <CardContent className="p-6 flex items-center gap-4">
                       <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
                         <s.icon className="w-5 h-5 text-primary" />
@@ -226,7 +233,7 @@ const Dashboard = () => {
 
                       <div>
                         <p className="text-2xl font-black font-mono">
-                          {s.value}
+                          <AnimatedCounter value={s.value} />
                         </p>
 
                         <p className="text-xs text-foreground/60">{s.label}</p>
@@ -234,12 +241,14 @@ const Dashboard = () => {
                     </CardContent>
                   </Card>
                 ))}
-              </div>
+                </div>
+                </Reveal>
             </div>
 
             {/* SEVERITY CHART */}
 
-            <Card className="mb-10 bg-transparent border border-white/10 shadow-[0_0_35px_rgba(57,255,136,0.12)]">
+            <Reveal>
+            <Card className="mb-10 bg-transparent border border-white/10 shadow-[0_0_35px_rgba(57,255,136,0.12)] os3a-glow-border">
               <CardHeader>
                 <CardTitle>Vulnerability Severity</CardTitle>
               </CardHeader>
@@ -286,55 +295,61 @@ const Dashboard = () => {
                 </ResponsiveContainer>
               </CardContent>
             </Card>
+            </Reveal>
 
             {/* SCORE BREAKDOWN */}
 
-            <Card className="mb-10 bg-transparent border border-white/10 shadow-[0_0_30px_rgba(57,255,136,0.1)]">
+            <Reveal>
+            <Card className="mb-10 bg-transparent border border-white/10 shadow-[0_0_30px_rgba(57,255,136,0.1)] os3a-glow-border">
               <CardHeader>
                 <CardTitle>Security Score Breakdown</CardTitle>
               </CardHeader>
 
-              <CardContent className="space-y-3 text-sm font-mono">
-                <div className="flex justify-between">
-                  <span>Critical Vulnerabilities</span>
-                  <span className="text-neon-red">
-                    -{severity.critical * 15}
-                  </span>
+              <CardContent className="space-y-4 text-sm font-mono">
+                <div className="flex items-center justify-between gap-4">
+                  <span className="text-foreground/70">Critical Vulnerabilities</span>
+                  <span className="text-neon-red">-{severity.critical * 15}</span>
                 </div>
+                <MetricBar value={severity.critical * 15} maxValue={Math.max(1, severity.critical * 15 + severity.high * 10 + severity.medium * 5 + severity.low * 2)} colorClass="bg-neon-red" glowColor="#FF4D5A" showValue={false} size="sm" />
 
-                <div className="flex justify-between">
-                  <span>High Vulnerabilities</span>
+                <div className="flex items-center justify-between gap-4 pt-2">
+                  <span className="text-foreground/70">High Vulnerabilities</span>
                   <span className="text-neon-red">-{severity.high * 10}</span>
                 </div>
+                <MetricBar value={severity.high * 10} maxValue={Math.max(1, severity.critical * 15 + severity.high * 10 + severity.medium * 5 + severity.low * 2)} colorClass="bg-neon-red" glowColor="#FF8C42" showValue={false} size="sm" />
 
-                <div className="flex justify-between">
-                  <span>Medium Vulnerabilities</span>
-                  <span className="text-score-average">
-                    -{severity.medium * 5}
-                  </span>
+                <div className="flex items-center justify-between gap-4 pt-2">
+                  <span className="text-foreground/70">Medium Vulnerabilities</span>
+                  <span className="text-score-average">-{severity.medium * 5}</span>
                 </div>
+                <MetricBar value={severity.medium * 5} maxValue={Math.max(1, severity.critical * 15 + severity.high * 10 + severity.medium * 5 + severity.low * 2)} colorClass="bg-score-average" glowColor="#FACC15" showValue={false} size="sm" />
 
-                <div className="flex justify-between">
-                  <span>Low Vulnerabilities</span>
+                <div className="flex items-center justify-between gap-4 pt-2">
+                  <span className="text-foreground/70">Low Vulnerabilities</span>
                   <span className="text-score-good">-{severity.low * 2}</span>
                 </div>
+                <MetricBar value={severity.low * 2} maxValue={Math.max(1, severity.critical * 15 + severity.high * 10 + severity.medium * 5 + severity.low * 2)} colorClass="bg-score-good" glowColor="#39FF88" showValue={false} size="sm" />
 
-                <div className="flex justify-between">
-                  <span>Attack Paths</span>
+                <div className="flex items-center justify-between gap-4 pt-2">
+                  <span className="text-foreground/70">Attack Paths</span>
                   <span className="text-neon-red">-{attackPenalty}</span>
                 </div>
+                <MetricBar value={attackPenalty} maxValue={Math.max(1, attackPenalty + dependencyPenalty)} colorClass="bg-neon-red" glowColor="#FF4D5A" showValue={false} size="sm" />
 
-                <div className="flex justify-between">
-                  <span>Dependency Complexity</span>
+                <div className="flex items-center justify-between gap-4 pt-2">
+                  <span className="text-foreground/70">Dependency Complexity</span>
                   <span className="text-neon-red">-{dependencyPenalty}</span>
                 </div>
+                <MetricBar value={dependencyPenalty} maxValue={Math.max(1, attackPenalty + dependencyPenalty)} colorClass="bg-score-poor" glowColor="#FF8C42" showValue={false} size="sm" />
               </CardContent>
             </Card>
+            </Reveal>
 
             {/* ATTACK PATHS */}
 
             {attackPaths.length > 0 && (
-              <Card className="mb-10 bg-transparent border border-neon-red/40 shadow-[0_0_35px_rgba(255,77,90,0.25)]">
+              <Reveal>
+              <Card className="mb-10 bg-transparent border border-neon-red/40 shadow-[0_0_35px_rgba(255,77,90,0.25)] os3a-glow-border">
                 <CardHeader>
                   <CardTitle className="text-neon-red">
                     ⚠ Supply Chain Attack Paths
@@ -352,6 +367,7 @@ const Dashboard = () => {
                   ))}
                 </CardContent>
               </Card>
+              </Reveal>
             )}
 
             {/* SCOREBOARD */}
@@ -360,7 +376,7 @@ const Dashboard = () => {
             </div>
 
             <div className="flex justify-center">
-              <Button onClick={openGraph} className="gap-2 px-8 py-3 text-base bg-primary text-primary-foreground hover:bg-primary/90 glow-green">
+              <Button onClick={openGraph} className="os3a-btn-lift gap-2 px-8 py-3 text-base bg-primary text-primary-foreground hover:bg-primary/90 glow-green">
                 <Network className="w-4 h-4" />
                 View Dependency Graph
               </Button>

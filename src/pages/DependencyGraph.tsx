@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Network } from "lucide-react";
 import PageTransition from "@/components/PageTransition";
 import { useState } from "react";
+import "@/styles/animations.css";
 
 interface GraphNode {
   id: string;
@@ -35,6 +36,7 @@ const DependencyGraph = () => {
   const [graph, setGraph] = useState<GraphData>(initialGraph);
 
   const [showAttackPaths, setShowAttackPaths] = useState(false);
+  const [hoveredNode, setHoveredNode] = useState<string | null>(null);
 
   if (!graph.nodes.length) {
 
@@ -186,7 +188,7 @@ const DependencyGraph = () => {
           <h1 className="text-2xl font-bold">Dependency Graph</h1>
         </div>
 
-        <Card className="bg-card border border-border/60 shadow-sm">
+        <Card className="bg-card border border-border/60 shadow-sm os3a-glow-border">
 
           <CardContent className="overflow-x-auto">
 
@@ -210,15 +212,24 @@ const DependencyGraph = () => {
 
                 return (
 
-                  <line
-                    key={i}
-                    x1={source.x}
-                    y1={source.y}
-                    x2={target.x}
-                    y2={target.y}
-                    stroke={isAttackEdge ? "#FF4D5A" : "#85CFA4"}
-                    strokeWidth={isAttackEdge ? "3" : "1.5"}
-                  />
+                  <motion.g
+                    key={`edge-${i}`}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.4, delay: 0.15 + i * 0.01 }}
+                  >
+                    <line
+                      x1={source.x}
+                      y1={source.y}
+                      x2={target.x}
+                      y2={target.y}
+                      stroke={isAttackEdge ? "#FF4D5A" : "#85CFA4"}
+                      strokeWidth={isAttackEdge ? "3" : "1.5"}
+                      strokeLinecap="round"
+                      opacity={isAttackEdge ? 1 : 0.75}
+                      style={isAttackEdge ? { filter: "drop-shadow(0 0 6px rgba(255,77,90,0.7))" } : undefined}
+                    />
+                  </motion.g>
 
                 );
 
@@ -228,22 +239,43 @@ const DependencyGraph = () => {
                    NODES
               ----------------------------- */}
 
-              {positionedNodes.map((node, i) => (
+              {positionedNodes.map((node, i) => {
 
-                <motion.g
-                  key={node.id}
-                  initial={{ opacity: 0, scale: 0 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: i * 0.03 }}
-                  onClick={() => expandNode(node.id)}
-                  style={{ cursor: "pointer" }}
-                >
+                const isHovered = hoveredNode === node.id;
+                const isAttackNode = showAttackPaths && attackNodeSet.has(node.id);
+                const nodeR = node.type === "root" ? 18 : 10;
+
+                return (
+
+                  <motion.g
+                    key={node.id}
+                    initial={{ opacity: 0, scale: 0 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: i * 0.03, type: "spring", stiffness: 220, damping: 20 }}
+                    onClick={() => expandNode(node.id)}
+                    onMouseEnter={() => setHoveredNode(node.id)}
+                    onMouseLeave={() => setHoveredNode(null)}
+                    style={{ cursor: "pointer" }}
+                  >
+
+                    {isHovered && (
+                      <circle
+                        cx={node.x}
+                        cy={node.y}
+                        r={nodeR + 7}
+                        fill="none"
+                        stroke={getNodeColor(node)}
+                        strokeWidth="1.5"
+                        opacity="0.6"
+                      />
+                    )}
 
                   <circle
                     cx={node.x}
                     cy={node.y}
-                    r={node.type === "root" ? 18 : 10}
+                    r={nodeR}
                     fill={getNodeColor(node)}
+                    style={isHovered || isAttackNode ? { filter: "drop-shadow(0 0 10px rgba(57,255,136,0.65))" } : undefined}
                   />
 
                   {/* Tooltip */}
@@ -259,16 +291,16 @@ const DependencyGraph = () => {
                     x={node.x}
                     y={node.y + 26}
                     textAnchor="middle"
-                    fill="white"
+                    fill={isHovered ? "#7DF9C4" : "white"}
                     fontSize="11"
                   >
                     {node.id}
                   </text>
 
                 </motion.g>
+                  );
 
-              ))}
-
+                })}
             </svg>
 
           </CardContent>
@@ -285,7 +317,7 @@ const DependencyGraph = () => {
 
               <button
                 onClick={() => setShowAttackPaths(true)}
-                className="px-6 py-2 bg-neon-red text-primary-foreground hover:bg-neon-red/90 rounded-lg font-medium"
+                className="os3a-btn-lift px-6 py-2 bg-neon-red text-primary-foreground hover:bg-neon-red/90 rounded-lg font-medium"
               >
               Highlight Attack Paths
             </button>
