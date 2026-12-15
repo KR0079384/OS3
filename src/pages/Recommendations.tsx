@@ -57,7 +57,7 @@ const Recommendations = () => (
           <div className="space-y-4">
             {recommendations.map((r, i) => (
               <motion.div key={r.current.name} initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }}>
-                <Card className="bg-card/40 backdrop-blur-sm border-border/50 hover:border-neon-green/20 transition-all">
+                <Card className="bg-card border border-border/60 hover:border-neon-green/20 transition-all">
                   <CardContent className="p-5">
                     <div className="grid md:grid-cols-[1fr_auto_1fr] gap-4 items-center">
                       {/* Current */}
@@ -108,7 +108,7 @@ const Recommendations = () => (
 
           {/* Apply all */}
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="mt-8 text-center">
-            <Button className="glow-blue gap-2 px-8 h-12 text-base">
+            <Button className="glow-green gap-2 px-8 h-12 text-base">
               <Shield className="w-5 h-5" />
               Apply All Fixes
             </Button>

@@ -237,7 +237,7 @@ const CodeBlock = ({ code, label }: { code: string; label?: string }) => {
             aria-label="Copy to clipboard"
           >
             {copied ? (
-              <Check className="w-3 h-3 text-green-400" />
+              <Check className="w-3 h-3 text-neon-green" />
             ) : (
               <Copy className="w-3 h-3" />
             )}
@@ -322,7 +322,7 @@ const CLIReference = () => {
 
             {/* INSTALLATION */}
 
-            <Card className="mb-10 bg-transparent border border-white/10 shadow-[0_0_30px_rgba(56,189,248,0.1)]">
+            <Card className="mb-10 bg-transparent border border-white/10 shadow-[0_0_30px_rgba(57,255,136,0.1)]">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Terminal className="w-4 h-4 text-primary" />
@@ -336,7 +336,7 @@ const CLIReference = () => {
 
             {/* INDEX */}
 
-            <Card className="mb-10 bg-transparent border border-white/10 shadow-[0_0_30px_rgba(56,189,248,0.1)]">
+            <Card className="mb-10 bg-transparent border border-white/10 shadow-[0_0_30px_rgba(57,255,136,0.1)]">
               <CardHeader>
                 <CardTitle>Index of Commands</CardTitle>
               </CardHeader>
@@ -369,7 +369,7 @@ const CLIReference = () => {
               <Card
                 key={doc.id}
                 id={doc.id}
-                className="mb-10 scroll-mt-24 bg-transparent border border-white/10 shadow-[0_0_30px_rgba(56,189,248,0.1)]"
+                className="mb-10 scroll-mt-24 bg-transparent border border-white/10 shadow-[0_0_30px_rgba(57,255,136,0.1)]"
               >
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 font-mono">
@@ -466,7 +466,7 @@ const CLIReference = () => {
 
             {/* SCOPE BOUNDARY */}
 
-            <Card className="bg-transparent border border-white/10 shadow-[0_0_30px_rgba(56,189,248,0.1)]">
+            <Card className="bg-transparent border border-white/10 shadow-[0_0_30px_rgba(57,255,136,0.1)]">
               <CardContent className="p-6 flex items-start gap-3 text-xs text-muted-foreground">
                 <Info className="w-4 h-4 text-primary mt-0.5 shrink-0" />
                 <p>

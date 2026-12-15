@@ -88,10 +88,10 @@ const Dashboard = () => {
   const highRisk = severity.high;
 
   const getScoreColor = (score: number) => {
-    if (score >= 80) return "#22c55e";
-    if (score >= 60) return "#facc15";
-    if (score >= 40) return "#f97316";
-    return "#ef4444";
+    if (score >= 80) return "#39FF88";
+    if (score >= 60) return "#00D68F";
+    if (score >= 40) return "#FF8C42";
+    return "#FF4D5A";
   };
 
   const scoreColor = getScoreColor(securityScore);
@@ -104,10 +104,10 @@ const Dashboard = () => {
   ];
 
   const severityData = [
-    { name: "Critical", count: severity.critical, fill: "#ff3b3b" },
-    { name: "High", count: severity.high, fill: "#ff7a18" },
-    { name: "Medium", count: severity.medium, fill: "#facc15" },
-    { name: "Low", count: severity.low, fill: "#22d3ee" },
+    { name: "Critical", count: severity.critical, fill: "#FF4D5A" },
+    { name: "High", count: severity.high, fill: "#FF8C42" },
+    { name: "Medium", count: severity.medium, fill: "#FACC15" },
+    { name: "Low", count: severity.low, fill: "#39FF88" },
   ];
 
   const circumference = 2 * Math.PI * 80;
@@ -160,7 +160,7 @@ const Dashboard = () => {
             <div className="grid lg:grid-cols-3 gap-6 mb-12">
               {/* SCORE PANEL */}
 
-              <Card className="bg-transparent border border-white/10 shadow-[0_0_35px_rgba(56,189,248,0.18)]">
+              <Card className="bg-transparent border border-white/10 shadow-[0_0_35px_rgba(57,255,136,0.18)]">
                 <CardContent className="p-10 flex justify-center">
                   <div className="relative w-56 h-56">
                     <svg
@@ -190,7 +190,7 @@ const Dashboard = () => {
                         transition={{ duration: 1.6 }}
                         style={{
                           filter:
-                            "drop-shadow(0px 0px 10px rgba(56,189,248,0.7))",
+                            "drop-shadow(0px 0px 10px rgba(57,255,136,0.7))",
                         }}
                       />
                     </svg>
@@ -217,7 +217,7 @@ const Dashboard = () => {
                 {stats.map((s) => (
                   <Card
                     key={s.label}
-                    className="bg-transparent border border-white/10 hover:border-primary/40 shadow-[0_0_30px_rgba(56,189,248,0.12)] hover:shadow-[0_0_45px_rgba(56,189,248,0.25)] transition"
+                    className="bg-transparent border border-white/10 hover:border-primary/40 shadow-[0_0_30px_rgba(57,255,136,0.12)] hover:shadow-[0_0_45px_rgba(57,255,136,0.25)] transition"
                   >
                     <CardContent className="p-6 flex items-center gap-4">
                       <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
@@ -239,7 +239,7 @@ const Dashboard = () => {
 
             {/* SEVERITY CHART */}
 
-            <Card className="mb-10 bg-transparent border border-white/10 shadow-[0_0_35px_rgba(56,189,248,0.12)]">
+            <Card className="mb-10 bg-transparent border border-white/10 shadow-[0_0_35px_rgba(57,255,136,0.12)]">
               <CardHeader>
                 <CardTitle>Vulnerability Severity</CardTitle>
               </CardHeader>
@@ -262,10 +262,10 @@ const Dashboard = () => {
                     <YAxis stroke="#9ca3af" axisLine={false} tickLine={false} />
 
                     <Tooltip
-                      cursor={{ fill: "rgba(255,255,255,0.03)" }}
+                      cursor={{ fill: "rgba(0,214,143,0.03)" }}
                       contentStyle={{
-                        background: "#020617",
-                        border: "1px solid rgba(56,189,248,0.4)",
+                        background: "#080D0B",
+                        border: "1px solid rgba(57,255,136,0.4)",
                         borderRadius: "10px",
                       }}
                     />
@@ -276,8 +276,8 @@ const Dashboard = () => {
                           key={index}
                           fill={entry.fill}
                           style={{
-                            filter:
-                              "drop-shadow(0px 0px 6px rgba(255,255,255,0.25))",
+                          filter:
+                            "drop-shadow(0px 0px 6px rgba(0,214,143,0.25))",
                           }}
                         />
                       ))}
@@ -289,7 +289,7 @@ const Dashboard = () => {
 
             {/* SCORE BREAKDOWN */}
 
-            <Card className="mb-10 bg-transparent border border-white/10 shadow-[0_0_30px_rgba(56,189,248,0.1)]">
+            <Card className="mb-10 bg-transparent border border-white/10 shadow-[0_0_30px_rgba(57,255,136,0.1)]">
               <CardHeader>
                 <CardTitle>Security Score Breakdown</CardTitle>
               </CardHeader>
@@ -297,36 +297,36 @@ const Dashboard = () => {
               <CardContent className="space-y-3 text-sm font-mono">
                 <div className="flex justify-between">
                   <span>Critical Vulnerabilities</span>
-                  <span className="text-red-400">
+                  <span className="text-neon-red">
                     -{severity.critical * 15}
                   </span>
                 </div>
 
                 <div className="flex justify-between">
                   <span>High Vulnerabilities</span>
-                  <span className="text-red-400">-{severity.high * 10}</span>
+                  <span className="text-neon-red">-{severity.high * 10}</span>
                 </div>
 
                 <div className="flex justify-between">
                   <span>Medium Vulnerabilities</span>
-                  <span className="text-yellow-400">
+                  <span className="text-score-average">
                     -{severity.medium * 5}
                   </span>
                 </div>
 
                 <div className="flex justify-between">
                   <span>Low Vulnerabilities</span>
-                  <span className="text-blue-400">-{severity.low * 2}</span>
+                  <span className="text-score-good">-{severity.low * 2}</span>
                 </div>
 
                 <div className="flex justify-between">
                   <span>Attack Paths</span>
-                  <span className="text-red-400">-{attackPenalty}</span>
+                  <span className="text-neon-red">-{attackPenalty}</span>
                 </div>
 
                 <div className="flex justify-between">
                   <span>Dependency Complexity</span>
-                  <span className="text-orange-400">-{dependencyPenalty}</span>
+                  <span className="text-neon-red">-{dependencyPenalty}</span>
                 </div>
               </CardContent>
             </Card>
@@ -334,19 +334,19 @@ const Dashboard = () => {
             {/* ATTACK PATHS */}
 
             {attackPaths.length > 0 && (
-              <Card className="mb-10 bg-transparent border border-red-500/40 shadow-[0_0_35px_rgba(255,0,0,0.25)]">
+              <Card className="mb-10 bg-transparent border border-neon-red/40 shadow-[0_0_35px_rgba(255,77,90,0.25)]">
                 <CardHeader>
-                  <CardTitle className="text-red-400">
+                  <CardTitle className="text-neon-red">
                     ⚠ Supply Chain Attack Paths
                   </CardTitle>
                 </CardHeader>
 
                 <CardContent>
                   {attackPaths.map((path, index) => (
-                    <div
-                      key={index}
-                      className="font-mono text-sm text-red-300 mb-2"
-                    >
+                      <div
+                        key={index}
+                        className="font-mono text-sm text-neon-red/90 mb-2"
+                      >
                       {path.join(" → ")}
                     </div>
                   ))}
@@ -355,12 +355,12 @@ const Dashboard = () => {
             )}
 
             {/* SCOREBOARD */}
-            <div className="mb-10 rounded-xl overflow-hidden border border-white/10 bg-black/40 shadow-[0_0_30px_rgba(56,189,248,0.1)]">
+            <div className="mb-10 rounded-xl overflow-hidden border border-white/10 bg-black/40 shadow-[0_0_30px_rgba(57,255,136,0.1)]">
               <Scoreboard />
             </div>
 
             <div className="flex justify-center">
-              <Button onClick={openGraph} className="gap-2 px-8 py-3 text-base">
+              <Button onClick={openGraph} className="gap-2 px-8 py-3 text-base bg-primary text-primary-foreground hover:bg-primary/90 glow-green">
                 <Network className="w-4 h-4" />
                 View Dependency Graph
               </Button>

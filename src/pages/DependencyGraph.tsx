@@ -123,13 +123,13 @@ const DependencyGraph = () => {
 
   const getNodeColor = (node: GraphNode) => {
 
-    if (node.type === "root") return "#00e0ff";
+    if (node.type === "root") return "#00D68F";
 
     if (showAttackPaths && attackNodeSet.has(node.id)) {
-      return "#ef4444"; // red = high risk
+      return "#FF4D5A"; // red = high risk
     }
 
-    return "#38bdf8"; // normal dependency
+    return "#38BDF8"; // normal dependency (cyan for info)
   };
 
   /* -----------------------------
@@ -186,7 +186,7 @@ const DependencyGraph = () => {
           <h1 className="text-2xl font-bold">Dependency Graph</h1>
         </div>
 
-        <Card className="bg-card/40 backdrop-blur-sm border-border/50">
+        <Card className="bg-card border border-border/60 shadow-sm">
 
           <CardContent className="overflow-x-auto">
 
@@ -216,7 +216,7 @@ const DependencyGraph = () => {
                     y1={source.y}
                     x2={target.x}
                     y2={target.y}
-                    stroke={isAttackEdge ? "#ef4444" : "#6b7280"}
+                    stroke={isAttackEdge ? "#FF4D5A" : "#85CFA4"}
                     strokeWidth={isAttackEdge ? "3" : "1.5"}
                   />
 
@@ -283,10 +283,10 @@ const DependencyGraph = () => {
 
           <div className="flex justify-center mt-6">
 
-            <button
-              onClick={() => setShowAttackPaths(true)}
-              className="px-6 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg"
-            >
+              <button
+                onClick={() => setShowAttackPaths(true)}
+                className="px-6 py-2 bg-neon-red text-primary-foreground hover:bg-neon-red/90 rounded-lg font-medium"
+              >
               Highlight Attack Paths
             </button>
 
