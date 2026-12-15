@@ -7,96 +7,99 @@
 
 @layer base {
   :root {
-    /* Core surfaces - Deep navy to black */
-    --background: 222 47% 5%;
-    --foreground: 210 40% 93%;
+    /* Core surfaces - Deep black/green cybersecurity */
+    --background: 8 13 11;
+    --foreground: 230 244 234;
     
-    /* Cards - Slightly elevated navy */
-    --card: 222 44% 8%;
-    --card-foreground: 210 40% 93%;
+    /* Cards - Elevated black/green surfaces */
+    --card: 16 25 20;
+    --card-foreground: 230 244 234;
     
     /* Popover */
-    --popover: 222 44% 10%;
-    --popover-foreground: 210 40% 93%;
+    --popover: 20 32 25;
+    --popover-foreground: 230 244 234;
     
-    /* Primary - Neon cyan/blue */
-    --primary: 195 100% 50%;
-    --primary-foreground: 222 47% 5%;
+    /* Primary - Neon green accent */
+    --primary: 57 255 136;
+    --primary-foreground: 8 13 11;
     
-    /* Secondary - Muted navy */
-    --secondary: 222 30% 14%;
-    --secondary-foreground: 210 20% 70%;
+    /* Secondary - Dark charcoal */
+    --secondary: 24 40 32;
+    --secondary-foreground: 163 181 169;
     
     /* Muted */
-    --muted: 222 30% 12%;
-    --muted-foreground: 215 20% 50%;
+    --muted: 24 40 32;
+    --muted-foreground: 104 121 110;
     
-    /* Accent - Purple highlight */
-    --accent: 265 80% 55%;
-    --accent-foreground: 0 0% 100%;
+    /* Accent - Emerald green */
+    --accent: 0 214 143;
+    --accent-foreground: 8 13 11;
     
-    /* Status */
-    --destructive: 0 85% 55%;
-    --destructive-foreground: 0 0% 100%;
+    /* Status - Critical threat */
+    --destructive: 255 77 90;
+    --destructive-foreground: 230 244 234;
     
     /* Utility */
-    --border: 222 25% 16%;
-    --input: 222 30% 12%;
-    --ring: 195 100% 50%;
+    --border: 36 54 43;
+    --input: 24 40 32;
+    --ring: 57 255 136;
     --radius: 0.5rem;
     
-    /* Neon glow tokens */
-    --neon-blue: 195 100% 50%;
-    --neon-purple: 265 80% 60%;
-    --neon-green: 145 80% 50%;
-    --neon-red: 0 85% 55%;
-    --neon-yellow: 45 100% 55%;
+    /* Cybersecurity accent colors */
+    --neon-green: 57 255 136;
+    --emerald-green: 0 214 143;
+    --terminal-green: 0 255 102;
+    --muted-green: 133 207 164;
+    
+    --neon-red: 255 77 90;
+    --neon-yellow: 250 204 21;
+    --neon-cyan: 56 189 248;
     
     /* Score colors */
-    --score-excellent: 145 80% 50%;
-    --score-good: 165 70% 45%;
-    --score-average: 45 100% 55%;
-    --score-poor: 20 85% 50%;
-    --score-critical: 0 85% 55%;
+    --score-excellent: 57 255 136;
+    --score-good: 0 214 143;
+    --score-average: 250 204 21;
+    --score-poor: 255 140 66;
+    --score-critical: 255 77 90;
     
-    /* Chart colors */
-    --chart-1: 195 100% 50%;
-    --chart-2: 265 80% 60%;
-    --chart-3: 145 80% 50%;
-    --chart-4: 45 100% 55%;
-    --chart-5: 0 85% 55%;
+    /* Chart colors - cybersecurity palette */
+    --chart-1: 57 255 136;
+    --chart-2: 0 214 143;
+    --chart-3: 250 204 21;
+    --chart-4: 255 77 90;
+    --chart-5: 56 189 248;
     
     /* Sidebar */
-    --sidebar-background: 222 47% 4%;
-    --sidebar-foreground: 210 20% 80%;
-    --sidebar-primary: 195 100% 50%;
-    --sidebar-primary-foreground: 222 47% 5%;
-    --sidebar-accent: 222 30% 10%;
-    --sidebar-accent-foreground: 210 20% 90%;
-    --sidebar-border: 222 25% 12%;
-    --sidebar-ring: 195 100% 50%;
+    --sidebar-background: 7 12 9;
+    --sidebar-foreground: 163 181 169;
+    --sidebar-primary: 57 255 136;
+    --sidebar-primary-foreground: 8 13 11;
+    --sidebar-accent: 20 32 25;
+    --sidebar-accent-foreground: 230 244 234;
+    --sidebar-border: 36 54 43;
+    --sidebar-ring: 57 255 136;
   }
 
   .dark {
-    --background: 222 47% 5%;
-    --foreground: 210 40% 93%;
-    --card: 222 44% 8%;
-    --card-foreground: 210 40% 93%;
-    --popover: 222 44% 10%;
-    --popover-foreground: 210 40% 93%;
-    --primary: 195 100% 50%;
-    --primary-foreground: 222 47% 5%;
-    --secondary: 222 30% 14%;
-    --secondary-foreground: 210 20% 70%;
-    --muted: 222 30% 12%;
-    --muted-foreground: 215 20% 50%;
-    --accent: 265 80% 55%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 85% 55%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 222 25% 16%;
-    --input: 222 30% 12%;
-    --ring: 195 100% 50%;
+    --background: 8 13 11;
+    --foreground: 230 244 234;
+    --card: 16 25 20;
+    --card-foreground: 230 244 234;
+    --popover: 20 32 25;
+    --popover-foreground: 230 244 234;
+    --primary: 57 255 136;
+    --primary-foreground: 8 13 11;
+    --secondary: 24 40 32;
+    --secondary-foreground: 163 181 169;
+    --muted: 24 40 32;
+    --muted-foreground: 104 121 110;
+    --accent: 0 214 143;
+    --accent-foreground: 8 13 11;
+    --destructive: 255 77 90;
+    --destructive-foreground: 230 244 234;
+    --border: 36 54 43;
+    --input: 24 40 32;
+    --ring: 57 255 136;
   }
 }
 
@@ -115,46 +118,41 @@
 }
 
 @layer components {
-  /* Neon glow effects */
-  .glow-blue {
-    box-shadow: 0 0 20px -5px hsl(var(--neon-blue) / 0.4),
-                0 0 60px -15px hsl(var(--neon-blue) / 0.2);
-  }
-  
-  .glow-purple {
-    box-shadow: 0 0 20px -5px hsl(var(--neon-purple) / 0.4),
-                0 0 60px -15px hsl(var(--neon-purple) / 0.2);
-  }
-  
+  /* Neon glow effects - cybersecurity green palette */
   .glow-green {
-    box-shadow: 0 0 15px -5px hsl(var(--neon-green) / 0.4);
+    box-shadow: 0 0 20px -5px hsl(var(--neon-green) / 0.4),
+                0 0 60px -15px hsl(var(--neon-green) / 0.2);
+  }
+  
+  .glow-emerald {
+    box-shadow: 0 0 15px -5px hsl(var(--emerald-green) / 0.4);
   }
   
   .glow-red {
     box-shadow: 0 0 15px -5px hsl(var(--neon-red) / 0.4);
   }
 
-  /* Cyber grid background */
+  /* Cyber grid background - subtle green grid */
   .cyber-grid {
     background-image: 
-      linear-gradient(hsl(var(--neon-blue) / 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(var(--neon-blue) / 0.05) 1px, transparent 1px);
+      linear-gradient(hsl(var(--emerald-green) / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--emerald-green) / 0.05) 1px, transparent 1px);
     background-size: 50px 50px;
   }
 
-  /* Scan line animation */
+  /* Scan line animation - green */
   .scan-line {
     background: linear-gradient(
       180deg,
       transparent 0%,
-      hsl(var(--neon-blue) / 0.1) 45%,
-      hsl(var(--neon-blue) / 0.3) 50%,
-      hsl(var(--neon-blue) / 0.1) 55%,
+      hsl(var(--emerald-green) / 0.1) 45%,
+      hsl(var(--emerald-green) / 0.3) 50%,
+      hsl(var(--emerald-green) / 0.1) 55%,
       transparent 100%
     );
   }
 
-  /* Data table */
+  /* Data table - cybersecurity styling */
   .data-table {
     @apply w-full text-sm;
   }
@@ -168,7 +166,7 @@
   }
   
   .data-table tr:hover td {
-    @apply bg-muted/30;
+    @apply bg-secondary/50;
   }
 
   /* Score classes */

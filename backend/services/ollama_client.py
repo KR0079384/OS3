@@ -59,3 +59,6 @@ def ask_ollama_stream(prompt: str) -> Generator[str, None, None]:
         yield "⏱️ Timed out. Try a shorter question."
     except Exception as e:
         yield f"❌ Stream error: {str(e)}"
+
+
+        

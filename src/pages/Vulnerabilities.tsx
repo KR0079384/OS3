@@ -16,14 +16,14 @@ const vulns = [
 const severityColor: Record<string, string> = {
   Critical: "bg-neon-red/15 text-neon-red border-neon-red/40",
   High: "bg-neon-yellow/15 text-neon-yellow border-neon-yellow/40",
-  Medium: "bg-primary/15 text-primary border-primary/40",
+  Medium: "bg-neon-yellow/15 text-neon-yellow border-neon-yellow/40",
   Low: "bg-neon-green/15 text-neon-green border-neon-green/40",
 };
 
 const severityGlow: Record<string, string> = {
   Critical: "border-neon-red/20 hover:border-neon-red/40",
   High: "border-neon-yellow/20 hover:border-neon-yellow/40",
-  Medium: "border-primary/20 hover:border-primary/40",
+  Medium: "border-neon-yellow/20 hover:border-neon-yellow/40",
   Low: "border-neon-green/20 hover:border-neon-green/40",
 };
 
@@ -37,7 +37,7 @@ const Vulnerabilities = () => (
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
           <div className="flex items-center gap-3 mb-1">
             <ShieldAlert className="w-6 h-6 text-neon-red" />
-            <h1 className="text-2xl md:text-3xl font-bold text-foreground drop-shadow-[0_0_10px_hsl(0_85%_55%/0.3)]">
+            <h1 className="text-2xl md:text-3xl font-bold text-foreground drop-shadow-[0_0_10px_hsl(145_80%_50%/0.3)]">
               Vulnerability <span className="text-neon-red">Insights</span>
             </h1>
           </div>

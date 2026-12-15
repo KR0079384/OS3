@@ -52,11 +52,10 @@ export default {
           foreground: "hsl(var(--card-foreground))",
         },
         neon: {
-          blue: "hsl(var(--neon-blue))",
-          purple: "hsl(var(--neon-purple))",
           green: "hsl(var(--neon-green))",
-          red: "hsl(var(--neon-red))",
+          emerald: "hsl(var(--emerald-green))",
           yellow: "hsl(var(--neon-yellow))",
+          red: "hsl(var(--neon-red))",
         },
         score: {
           excellent: "hsl(var(--score-excellent))",

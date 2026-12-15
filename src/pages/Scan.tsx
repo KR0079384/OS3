@@ -202,7 +202,7 @@ const Scan = () => {
 
             </div>
 
-            <Card className="bg-card/40 backdrop-blur-sm border-border/50">
+            <Card className="bg-card border border-border/60">
 
               <CardHeader>
 
@@ -258,7 +258,7 @@ const Scan = () => {
                 exit={{ opacity: 0 }}
               >
 
-                <Card className="bg-black/50 border-primary/40 backdrop-blur-xl">
+                <Card className="bg-card border border-border/60 backdrop-blur-md">
 
                   <CardContent className="p-6">
 
@@ -268,7 +268,7 @@ const Scan = () => {
 
                     {/* XP COUNTER */}
 
-                    <div className="text-xs text-cyan-400 mb-4">
+                    <div className="text-xs text-neon-green mb-4">
                       XP Earned: {xp}
                     </div>
 
@@ -283,7 +283,7 @@ const Scan = () => {
                         transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
                         className="absolute w-52 h-52"
                       >
-                        <div className="absolute top-1/2 left-1/2 w-26 h-[2px] bg-cyan-400 origin-left shadow-[0_0_10px_cyan]" />
+                        <div className="absolute top-1/2 left-1/2 w-26 h-[2px] bg-neon-green origin-left shadow-[0_0_10px_rgba(57,255,136,0.5)]" />
                       </motion.div>
 
                       {Array.from({ length: 10 }).map((_, i) => (
@@ -292,7 +292,7 @@ const Scan = () => {
                           key={i}
                           animate={{ scale: [1, 1.5, 1] }}
                           transition={{ duration: 2, repeat: Infinity }}
-                          className="absolute w-2 h-2 bg-cyan-400 rounded-full"
+                          className="absolute w-2 h-2 bg-neon-green rounded-full"
                           style={{
                             top: `${20 + Math.random() * 60}%`,
                             left: `${20 + Math.random() * 60}%`
@@ -333,7 +333,7 @@ const Scan = () => {
                           key={i}
                           initial={{ opacity: 0, x: -10 }}
                           animate={{ opacity: 1, x: 0 }}
-                          className="flex items-center gap-2 text-red-400"
+                          className="flex items-center gap-2 text-neon-red"
                         >
                           <ShieldAlert className="w-3 h-3" />
                           {t}
@@ -367,11 +367,11 @@ const Scan = () => {
               className="container max-w-2xl mt-10 relative z-[3]"
             >
 
-              <Card className="bg-card/40 backdrop-blur-sm border-green-500/40">
+              <Card className="bg-card border border-neon-green/40">
 
                 <CardContent className="p-6 text-center">
 
-                  <CheckCircle className="w-12 h-12 text-green-400 mx-auto mb-3" />
+                  <CheckCircle className="w-12 h-12 text-neon-green mx-auto mb-3" />
 
                   <h3 className="font-bold text-lg mb-1 text-foreground">
                     Scan Complete!

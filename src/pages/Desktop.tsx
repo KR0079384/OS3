@@ -197,10 +197,10 @@ const severityColorMap: Record<string, string> = {
 };
 
 const getScoreColor = (score: number) => {
-  if (score >= 80) return "#22c55e";
-  if (score >= 60) return "#facc15";
-  if (score >= 40) return "#f97316";
-  return "#ef4444";
+  if (score >= 80) return "#39FF88";
+  if (score >= 60) return "#00D68F";
+  if (score >= 40) return "#FF8C42";
+  return "#FF4D5A";
 };
 
 const Desktop = () => {
@@ -484,7 +484,7 @@ const Desktop = () => {
               <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 pb-6 border-b border-white/10">
                 <div>
                   <div className="flex items-center gap-3 mb-2">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 border border-primary/30 glow-blue">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 border border-primary/20 glow-green">
                       <Laptop className="w-5 h-5 text-primary" />
                     </div>
                     <div>
@@ -539,7 +539,7 @@ const Desktop = () => {
                   <Button
                     onClick={() => runWorkspaceScan()}
                     disabled={isScanning}
-                    className="glow-blue gap-2 bg-primary text-primary-foreground font-semibold px-4 h-9 shadow-lg"
+                    className="glow-green gap-2 bg-primary text-primary-foreground font-semibold px-4 h-9 shadow-lg"
                   >
                     {isScanning ? (
                       <RotateCw className="w-4 h-4 animate-spin text-black" />
@@ -582,7 +582,7 @@ const Desktop = () => {
                   exit={{ opacity: 0, height: 0 }}
                   className="mb-8 overflow-hidden"
                 >
-                  <Card className="bg-card/60 backdrop-blur-md border border-primary/40 shadow-[0_0_35px_rgba(56,189,248,0.25)]">
+                  <Card className="bg-card/60 backdrop-blur-md border border-primary/40 shadow-[0_0_35px_rgba(57,255,136,0.25)]">
                     <CardContent className="p-6">
                       <div className="flex items-center justify-between mb-3">
                         <div className="flex items-center gap-3">
@@ -618,7 +618,7 @@ const Desktop = () => {
             {/* ERROR STATE ALERT                                            */}
             {/* ============================================================ */}
             {scanError && (
-              <Card className="mb-8 border border-red-500/50 bg-red-950/20 backdrop-blur-md">
+              <Card className="mb-8 border border-neon-red/50 bg-neon-red/10 backdrop-blur-md">
                 <CardContent className="p-4 flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
                     <AlertOctagon className="w-5 h-5 text-neon-red flex-shrink-0" />
@@ -645,7 +645,7 @@ const Desktop = () => {
             <div className="grid lg:grid-cols-12 gap-6 mb-10">
 
               {/* 1. RADIAL SECURITY SCORE PANEL (4 cols) */}
-              <Card className="lg:col-span-4 bg-transparent border border-white/10 shadow-[0_0_35px_rgba(56,189,248,0.18)] flex flex-col justify-between">
+              <Card className="lg:col-span-4 bg-transparent border border-white/10 shadow-[0_0_35px_rgba(57,255,136,0.18)] flex flex-col justify-between">
                 <CardHeader className="pb-2">
                   <div className="flex items-center justify-between">
                     <CardTitle className="text-base font-semibold flex items-center gap-2">
@@ -739,7 +739,7 @@ const Desktop = () => {
               </Card>
 
               {/* 2. POLICY DECISION & COMPLIANCE CARD (4 cols) */}
-              <Card className="lg:col-span-4 bg-transparent border border-white/10 shadow-[0_0_35px_rgba(56,189,248,0.12)] flex flex-col justify-between">
+              <Card className="lg:col-span-4 bg-transparent border border-white/10 shadow-[0_0_35px_rgba(57,255,136,0.12)] flex flex-col justify-between">
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">
                     <CardTitle className="text-base font-semibold flex items-center gap-2">
@@ -766,13 +766,13 @@ const Desktop = () => {
                 <CardContent className="space-y-3 pb-6">
                   {/* Rationale Callout */}
                   <div
-                    className={`p-3 rounded-lg border text-xs leading-relaxed ${
-                      scanData.policy.status === "BLOCK"
-                        ? "bg-red-950/25 border-red-500/30 text-red-200"
-                        : scanData.policy.status === "WARN"
-                        ? "bg-yellow-950/25 border-yellow-500/30 text-yellow-200"
-                        : "bg-green-950/25 border-green-500/30 text-green-200"
-                    }`}
+                      className={`p-3 rounded-lg border text-xs leading-relaxed ${
+                        scanData.policy.status === "BLOCK"
+                          ? "bg-neon-red/25 border-neon-red/30 text-neon-red/200"
+                          : scanData.policy.status === "WARN"
+                          ? "bg-neon-yellow/25 border-neon-yellow/30 text-neon-yellow/200"
+                          : "bg-neon-green/25 border-neon-green/30 text-neon-green/200"
+                      }`}
                   >
                     <p className="font-semibold mb-1 flex items-center gap-1.5">
                       {scanData.policy.status === "BLOCK" ? (
@@ -831,7 +831,7 @@ const Desktop = () => {
               <div className="lg:col-span-4 flex flex-col justify-between gap-4">
                 {/* 2x2 Metric Grid */}
                 <div className="grid grid-cols-2 gap-3">
-                  <Card className="bg-transparent border border-white/10 hover:border-primary/40 shadow-[0_0_20px_rgba(56,189,248,0.08)] transition">
+                  <Card className="bg-transparent border border-white/10 hover:border-primary/40 shadow-[0_0_20px_rgba(57,255,136,0.08)] transition">
                     <CardContent className="p-4">
                       <div className="flex items-center justify-between mb-2">
                         <Layers className="w-4 h-4 text-primary" />
@@ -844,7 +844,7 @@ const Desktop = () => {
                     </CardContent>
                   </Card>
 
-                  <Card className="bg-transparent border border-white/10 hover:border-neon-green/40 shadow-[0_0_20px_rgba(56,189,248,0.08)] transition">
+                  <Card className="bg-transparent border border-white/10 hover:border-neon-green/40 shadow-[0_0_20px_rgba(57,255,136,0.08)] transition">
                     <CardContent className="p-4">
                       <div className="flex items-center justify-between mb-2">
                         <CheckCircle className="w-4 h-4 text-neon-green" />
@@ -857,7 +857,7 @@ const Desktop = () => {
                     </CardContent>
                   </Card>
 
-                  <Card className="bg-transparent border border-white/10 hover:border-neon-red/40 shadow-[0_0_20px_rgba(56,189,248,0.08)] transition">
+                  <Card className="bg-transparent border border-white/10 hover:border-neon-red/40 shadow-[0_0_20px_rgba(57,255,136,0.08)] transition">
                     <CardContent className="p-4">
                       <div className="flex items-center justify-between mb-2">
                         <AlertTriangle className="w-4 h-4 text-neon-red" />
@@ -870,7 +870,7 @@ const Desktop = () => {
                     </CardContent>
                   </Card>
 
-                  <Card className="bg-transparent border border-white/10 hover:border-neon-yellow/40 shadow-[0_0_20px_rgba(56,189,248,0.08)] transition">
+                  <Card className="bg-transparent border border-white/10 hover:border-neon-yellow/40 shadow-[0_0_20px_rgba(57,255,136,0.08)] transition">
                     <CardContent className="p-4">
                       <div className="flex items-center justify-between mb-2">
                         <Network className="w-4 h-4 text-neon-yellow" />
@@ -885,7 +885,7 @@ const Desktop = () => {
                 </div>
 
                 {/* Graph Jump Card */}
-                <Card className="bg-card/40 border border-white/10 hover:border-primary/30 transition p-4">
+                <Card className="bg-card border border-white/10 hover:border-primary/30 transition p-4">
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-xs font-semibold text-foreground flex items-center gap-1.5">
@@ -1012,7 +1012,7 @@ const Desktop = () => {
               {/* ============================================================ */}
               <TabsContent value="findings" className="space-y-4">
                 {filteredFindings.length === 0 ? (
-                  <Card className="bg-card/40 border border-white/10 text-center py-12">
+                  <Card className="bg-card border border-white/10 text-center py-12">
                     <CardContent>
                       <CheckCircle className="w-10 h-10 text-neon-green mx-auto mb-3 opacity-80" />
                       <p className="text-sm font-semibold text-foreground">No matching vulnerabilities found</p>
@@ -1029,7 +1029,7 @@ const Desktop = () => {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: idx * 0.05 }}
                     >
-                      <Card className="bg-card/40 backdrop-blur-sm border border-white/10 hover:border-primary/40 transition shadow-sm">
+                      <Card className="bg-card border border-white/10 hover:border-primary/40 transition shadow-sm">
                         <CardContent className="p-5">
                           <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                             <div className="flex-1">
@@ -1119,7 +1119,7 @@ const Desktop = () => {
               {/* TAB 2: ATTACK PATHS & EVIDENCE                               */}
               {/* ============================================================ */}
               <TabsContent value="attackpaths" className="space-y-4">
-                <Card className="bg-card/40 border border-white/10">
+                <Card className="bg-card border border-white/10">
                   <CardHeader>
                     <CardTitle className="text-sm font-semibold flex items-center gap-2">
                       <Flame className="w-4 h-4 text-neon-red" />
@@ -1138,7 +1138,7 @@ const Desktop = () => {
                       scanData.attackPaths.map((path, idx) => (
                         <div
                           key={idx}
-                          className="p-4 rounded-xl bg-red-950/20 border border-red-500/30 space-y-3"
+                          className="p-4 rounded-xl bg-neon-red/20 border border-neon-red/30 space-y-3"
                         >
                           <div className="flex items-center justify-between">
                             <Badge className="bg-neon-red/15 text-neon-red border-neon-red/40 text-[10px]">
@@ -1159,9 +1159,9 @@ const Desktop = () => {
                                 <ArrowRight className="w-3.5 h-3.5 text-muted-foreground" />
                                 <span
                                   className={`px-2 py-1 rounded ${
-                                    nIdx === path.length - 1
-                                      ? "bg-red-500/20 border border-red-500/40 text-red-300 font-bold glow-red"
-                                      : "bg-white/5 border border-white/10 text-foreground/80"
+                                     nIdx === path.length - 1
+                                       ? "bg-neon-red/20 border border-neon-red/40 text-neon-red/300 font-bold glow-red"
+                                       : "bg-white/5 border border-white/10 text-foreground/80"
                                   }`}
                                 >
                                   {node}
@@ -1196,7 +1196,7 @@ const Desktop = () => {
               {/* TAB 3: DEPENDENCY INVENTORY                                  */}
               {/* ============================================================ */}
               <TabsContent value="dependencies" className="space-y-4">
-                <Card className="bg-card/40 border border-white/10 overflow-hidden">
+                <Card className="bg-card border border-white/10 overflow-hidden">
                   <CardHeader className="pb-3">
                     <CardTitle className="text-sm font-semibold">Workspace Dependencies</CardTitle>
                     <CardDescription className="text-xs">
@@ -1207,7 +1207,7 @@ const Desktop = () => {
                     <div className="overflow-x-auto">
                       <table className="w-full text-xs">
                         <thead>
-                          <tr className="border-b border-white/10 bg-white/5 text-muted-foreground uppercase tracking-wider text-[10px]">
+                          <tr className="border-b border-border bg-secondary text-muted-foreground uppercase tracking-wider text-[10px]">
                             <th className="p-3 text-left">Package Name</th>
                             <th className="p-3 text-left">Version</th>
                             <th className="p-3 text-center">Type</th>
@@ -1218,7 +1218,7 @@ const Desktop = () => {
                         </thead>
                         <tbody className="divide-y divide-white/5">
                           {scanData.dependencies.map((dep, dIdx) => (
-                            <tr key={dIdx} className="hover:bg-white/5 transition">
+                            <tr key={dIdx} className="hover:bg-secondary/50 transition">
                               <td className="p-3 font-mono font-medium text-foreground">
                                 {dep.name}
                               </td>
@@ -1264,7 +1264,7 @@ const Desktop = () => {
               <TabsContent value="policy" className="space-y-4">
                 <div className="grid md:grid-cols-2 gap-4">
                   {scanData.policy.matchedRules.map((rule) => (
-                    <Card key={rule.id} className="bg-card/40 border border-white/10">
+                    <Card key={rule.id} className="bg-card border border-white/10">
                       <CardContent className="p-5 space-y-2">
                         <div className="flex items-center justify-between">
                           <h4 className="text-sm font-semibold text-foreground flex items-center gap-2">
@@ -1303,12 +1303,12 @@ const Desktop = () => {
               {/* TAB 5: REMEDIATION PLAN                                      */}
               {/* ============================================================ */}
               <TabsContent value="remediation" className="space-y-4">
-                <Card className="bg-card/40 border border-white/10">
-                  <CardHeader>
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <CardTitle className="text-sm font-semibold flex items-center gap-2">
-                          <Sparkles className="w-4 h-4 text-primary" />
+              <Card className="bg-card border border-white/10">
+                <CardHeader>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <CardTitle className="text-sm font-semibold flex items-center gap-2">
+                        <Sparkles className="w-4 h-4 text-primary" />
                           Recommended Remediation Actions
                         </CardTitle>
                         <CardDescription className="text-xs">
@@ -1321,7 +1321,7 @@ const Desktop = () => {
                     </div>
                   </CardHeader>
                   <CardContent className="space-y-3">
-                    <div className="p-4 rounded-xl bg-white/5 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="p-4 rounded-xl bg-secondary border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div>
                         <div className="flex items-center gap-2 mb-1">
                           <Badge className="bg-neon-red/20 text-neon-red text-[10px]">Urgent</Badge>
@@ -1345,7 +1345,7 @@ const Desktop = () => {
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-white/5 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="p-4 rounded-xl bg-secondary border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div>
                         <div className="flex items-center gap-2 mb-1">
                           <Badge className="bg-neon-yellow/20 text-neon-yellow text-[10px]">High</Badge>
@@ -1369,7 +1369,7 @@ const Desktop = () => {
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-white/5 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="p-4 rounded-xl bg-secondary border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div>
                         <div className="flex items-center gap-2 mb-1">
                           <Badge className="bg-neon-yellow/20 text-neon-yellow text-[10px]">High</Badge>

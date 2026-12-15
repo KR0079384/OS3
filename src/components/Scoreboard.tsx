@@ -31,19 +31,19 @@ const Scoreboard = () => {
     return () => unsubscribe();
   }, []);
 
-  return (
+    return (
     <div className="p-6">
       {/* Title */}
-      <h1 className="text-3xl font-bold text-white mb-6 flex items-center gap-2">
+      <h1 className="text-3xl font-bold text-foreground mb-6 flex items-center gap-2">
         🔐 OS³ Security Analysis Dashboard
       </h1>
 
       {/* Container */}
-      <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden">
+      <div className="bg-card border border-border/60 rounded-2xl overflow-hidden shadow-sm">
         <table className="w-full text-sm">
           {/* Header */}
           <thead>
-            <tr className="bg-white/10 text-gray-300 uppercase tracking-wide text-xs">
+            <tr className="bg-secondary text-muted-foreground uppercase tracking-wide text-xs">
               <th className="p-4 text-left">Package</th>
               <th className="p-4 text-center">Security Score</th>
               <th className="p-4 text-center">Risk Level</th>
@@ -52,19 +52,19 @@ const Scoreboard = () => {
           </thead>
 
           {/* Body */}
-          <tbody>
+          <tbody className="divide-y divide-border/50">
             {scores.map((s, index) => (
               <tr
                 key={s.id}
-                className={`border-t border-white/10 text-gray-200 hover:bg-white/10 transition ${
-                  index === 0 ? "bg-green-500/10" : ""
+                className={`hover:bg-secondary/50 transition ${
+                  index === 0 ? "bg-primary/5" : ""
                 }`}
               >
                 {/* Package Name */}
-                <td className="p-4 font-semibold">{s.package_name}</td>
+                <td className="p-4 font-semibold text-foreground">{s.package_name}</td>
 
                 {/* Security Score */}
-                <td className="p-4 text-center font-bold text-green-400 text-lg">
+                <td className="p-4 text-center font-bold text-neon-green text-lg">
                   {s.security_score}
                 </td>
 
@@ -72,17 +72,17 @@ const Scoreboard = () => {
                 <td
                   className={`p-4 text-center font-medium ${
                     s.risk_level === "High"
-                      ? "text-red-400"
+                      ? "text-neon-red"
                       : s.risk_level === "Medium"
-                        ? "text-yellow-400"
-                        : "text-green-400"
+                        ? "text-neon-yellow"
+                        : "text-neon-green"
                   }`}
                 >
                   {s.risk_level}
                 </td>
 
                 {/* Analysis Source */}
-                <td className="p-4 text-center text-gray-400 text-sm">
+                <td className="p-4 text-center text-muted-foreground text-sm">
                   {s.AnalysedBy}
                 </td>
               </tr>

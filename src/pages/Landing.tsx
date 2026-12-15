@@ -41,31 +41,31 @@ const Landing = () => {
           {/* Ambient glows */}
           <motion.div
             className="absolute top-1/4 left-1/6 w-[500px] h-[500px] rounded-full blur-[120px] z-[1]"
-            style={{ background: "radial-gradient(circle, hsl(195 100% 50% / 0.12), transparent)" }}
+            style={{ background: "radial-gradient(circle, hsl(145 80% 50% / 0.12), transparent)" }}
             animate={{ opacity: [0.3, 0.6, 0.3], scale: [1, 1.15, 1] }}
             transition={{ duration: 5, repeat: Infinity }}
           />
           <motion.div
             className="absolute bottom-1/4 right-1/6 w-[400px] h-[400px] rounded-full blur-[100px] z-[1]"
-            style={{ background: "radial-gradient(circle, hsl(265 80% 60% / 0.1), transparent)" }}
+            style={{ background: "radial-gradient(circle, hsl(57 255 136% / 0.1), transparent)" }}
             animate={{ opacity: [0.4, 0.2, 0.4], scale: [1.1, 1, 1.1] }}
             transition={{ duration: 6, repeat: Infinity, delay: 1 }}
           />
 
           {/* Floating network nodes */}
           <div className="absolute inset-0 pointer-events-none z-[2]">
-            <NetworkNode x="8%" y="18%" size={14} delay={0} color="hsl(195 100% 50%)" />
+            <NetworkNode x="8%" y="18%" size={14} delay={0} color="hsl(57 255 136%)" />
             <NetworkNode x="22%" y="32%" size={9} delay={0.5} color="hsl(145 80% 50%)" />
-            <NetworkNode x="6%" y="58%" size={11} delay={1} color="hsl(195 100% 50%)" />
+            <NetworkNode x="6%" y="58%" size={11} delay={1} color="hsl(57 255 136%)" />
             <NetworkNode x="78%" y="22%" size={16} delay={0.3} color="hsl(0 85% 55%)" />
-            <NetworkNode x="83%" y="48%" size={9} delay={0.8} color="hsl(265 80% 60%)" />
+            <NetworkNode x="83%" y="48%" size={9} delay={0.8} color="hsl(0 214 143%)" />
             <NetworkNode x="88%" y="68%" size={11} delay={1.2} color="hsl(145 80% 50%)" />
             <NetworkNode x="72%" y="74%" size={7} delay={0.6} color="hsl(45 100% 55%)" />
-            <NetworkNode x="18%" y="72%" size={9} delay={1.5} color="hsl(195 100% 50%)" />
-            <NetworkNode x="62%" y="12%" size={11} delay={0.9} color="hsl(195 100% 50%)" />
-            <NetworkNode x="42%" y="84%" size={7} delay={1.8} color="hsl(265 80% 60%)" />
+            <NetworkNode x="18%" y="72%" size={9} delay={1.5} color="hsl(57 255 136%)" />
+            <NetworkNode x="62%" y="12%" size={11} delay={0.9} color="hsl(57 255 136%)" />
+            <NetworkNode x="42%" y="84%" size={7} delay={1.8} color="hsl(0 214 143%)" />
             <NetworkNode x="50%" y="8%" size={8} delay={2.1} color="hsl(45 100% 55%)" />
-            <NetworkNode x="92%" y="35%" size={6} delay={1.3} color="hsl(195 100% 50%)" />
+            <NetworkNode x="92%" y="35%" size={6} delay={1.3} color="hsl(57 255 136%)" />
           </div>
 
           <div className="container relative z-10">
@@ -85,26 +85,26 @@ const Landing = () => {
                 <span className="text-xs font-medium text-primary">AI-Powered Supply Chain Security</span>
               </motion.div>
 
-              <motion.div
-                initial={{ opacity: 0, scale: 0.5 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.3, type: "spring" }}
-                className="mx-auto mb-8 relative"
-              >
-                <div className="w-20 h-20 mx-auto rounded-2xl bg-primary/10 border border-primary/30 flex items-center justify-center glow-blue">
-                  <Shield className="w-10 h-10 text-primary" />
-                </div>
-                <div className="absolute inset-0 w-20 h-20 mx-auto rounded-2xl animate-ping bg-primary/5" />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.5 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.3, type: "spring" }}
+              className="mx-auto mb-8 relative"
+            >
+              <div className="w-20 h-20 mx-auto rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center glow-green">
+                <Shield className="w-10 h-10 text-primary" />
+              </div>
+              <div className="absolute inset-0 w-20 h-20 mx-auto rounded-2xl animate-ping bg-primary/5" />
               </motion.div>
 
               <h1 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tight mb-4">
-                <span className="text-foreground drop-shadow-[0_0_20px_hsl(195_100%_50%/0.15)]">OS</span>
-                <span className="text-primary drop-shadow-[0_0_30px_hsl(195_100%_50%/0.5)]">³</span>
+                <span className="text-foreground drop-shadow-[0_0_20px_hsl(145_80%_50%/0.15)]">OS</span>
+                <span className="text-primary drop-shadow-[0_0_30px_hsl(145_80%_50%/0.5)]">³</span>
               </h1>
               <p className="text-xl md:text-2xl font-semibold text-foreground/90 mb-2">
                 Open Source Security Score
               </p>
-              <p className="text-lg md:text-xl text-primary font-medium mb-6 drop-shadow-[0_0_10px_hsl(195_100%_50%/0.3)]">
+              <p className="text-lg md:text-xl text-primary font-medium mb-6 drop-shadow-[0_0_10px_hsl(145_80%_50%/0.3)]">
                 AI Copilot for Dependency Security
               </p>
               <p className="text-base text-foreground/60 max-w-2xl mx-auto mb-10 leading-relaxed">
@@ -113,7 +113,7 @@ const Landing = () => {
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <Button asChild size="lg" className="gap-2 glow-blue text-base px-8 h-12">
+                <Button asChild size="lg" className="gap-2 glow-green text-base px-8 h-12">
                   <Link to="/scan">
                     <Scan className="w-4 h-4" />
                     Scan Project
@@ -139,7 +139,7 @@ const Landing = () => {
                   { val: "99.2%", label: "Accuracy" },
                 ].map((s) => (
                   <div key={s.label} className="flex flex-col items-center gap-1">
-                    <span className="font-mono text-2xl font-bold text-primary drop-shadow-[0_0_8px_hsl(195_100%_50%/0.4)]">{s.val}</span>
+                    <span className="font-mono text-2xl font-bold text-primary drop-shadow-[0_0_8px_hsl(57_255_136%/0.4)]">{s.val}</span>
                     <span className="text-foreground/50 text-xs">{s.label}</span>
                   </div>
                 ))}
@@ -167,7 +167,7 @@ const Landing = () => {
                   transition={{ delay: i * 0.1 }}
                   className="group p-6 rounded-xl border border-border/50 bg-card/30 backdrop-blur-sm hover:border-primary/30 hover:bg-card/60 transition-all"
                 >
-                  <div className="w-11 h-11 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center mb-4 group-hover:glow-blue transition-all">
+                  <div className="w-11 h-11 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center mb-4 group-hover:glow-green transition-all">
                     <f.icon className="w-5 h-5 text-primary" />
                   </div>
                   <h3 className="font-semibold mb-2 text-foreground">{f.title}</h3>
@@ -185,7 +185,7 @@ const Landing = () => {
               <Zap className="w-10 h-10 text-primary mx-auto mb-6" />
               <h2 className="text-3xl font-bold mb-4 text-foreground">Ready to Secure Your <span className="text-primary">Dependencies</span>?</h2>
               <p className="text-foreground/50 mb-8">Start scanning your project in seconds. No setup required.</p>
-              <Button asChild size="lg" className="glow-blue px-8 h-12">
+              <Button asChild size="lg" className="glow-green px-8 h-12">
                 <Link to="/scan">
                   Get Started Free <ArrowRight className="w-4 h-4 ml-2" />
                 </Link>
